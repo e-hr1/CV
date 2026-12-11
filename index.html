@@ -1163,6 +1163,12 @@
 
                 document.getElementById('cv-contact-title').innerText = 'Contact';
 
+                // الإنجليزية: الأسهم تشير لليمين
+                document.querySelectorAll('.drawer-item i').forEach(icon => {
+                    icon.classList.remove('fa-arrow-left');
+                    icon.classList.add('fa-arrow-right');
+                });
+
             } else {
                 langBtn.innerText = 'English';
                 document.getElementById('works-btn').setAttribute('aria-label', 'أعمالي');
@@ -1228,6 +1234,12 @@
                 document.getElementById('cv-lang-2').innerText = 'الإنجليزية';
 
                 document.getElementById('cv-contact-title').innerText = 'التواصل';
+
+                // العربية: الأسهم تشير لليسار
+                document.querySelectorAll('.drawer-item i').forEach(icon => {
+                    icon.classList.remove('fa-arrow-right');
+                    icon.classList.add('fa-arrow-left');
+                });
             }
         }
 
