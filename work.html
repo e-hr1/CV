@@ -7,7 +7,7 @@
     <meta name="description" content="معرض أعمال المهندس الحسين مطير - مشاريع وأعمال في مجال الهندسة الطبية الحيوية">
 
     <!-- الأيقونات والخطوط -->
-    <link rel="icon" href="https://i.suar.me/Jp3JX/m" type="image/png">
+    <link rel="icon" href="https://raw.githubusercontent.com/e-hr1/CV/refs/heads/main/icon_favicon.webp" type="image/png">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
 
@@ -190,6 +190,16 @@
             box-shadow: var(--glass-shadow);
         }
 
+        .nav-btn.icon-only {
+            width: 45px;
+            height: 45px;
+            padding: 0;
+            border-radius: 50%;
+            justify-content: center;
+            box-sizing: border-box;
+            font-size: 1.2rem;
+        }
+
         .nav-btn:hover {
             background: var(--primary);
             color: #fff;
@@ -343,6 +353,7 @@
 
         .drawer.active .drawer-item:nth-child(1) { transition-delay: 0.08s; }
         .drawer.active .drawer-item:nth-child(2) { transition-delay: 0.14s; }
+        .drawer.active .drawer-item:nth-child(3) { transition-delay: 0.20s; }
 
         .drawer-item {
             display: flex;
@@ -902,6 +913,10 @@
                 <span id="menu-apps-text">التطبيقات</span>
                 <i class="fas fa-arrow-left"></i>
             </li>
+            <li class="drawer-item" onclick="toggleDrawer(false)">
+                <span id="menu-works-text">أعمالي</span>
+                <i class="fas fa-arrow-left"></i>
+            </li>
         </ul>
 
         <div class="drawer-controls">
@@ -935,9 +950,8 @@
                 <span class="logo-text-bottom">Mutair<span class="logo-dash">_</span></span>
             </div>
             
-            <a href="https://cv-eng1.vercel.app/" class="nav-btn" id="home-btn">
-                <i class="fas fa-home"></i>
-                <span id="home-btn-text">الرئيسية</span>
+            <a href="https://cv-eng1.vercel.app/" class="nav-btn icon-only" id="home-btn" aria-label="الرئيسية" title="الرئيسية">
+                <i class="fas fa-home" aria-hidden="true"></i>
             </a>
         </div>
 
@@ -1118,6 +1132,9 @@
                 document.getElementById('home-btn-text').innerText = 'Home';
                 document.getElementById('menu-cv-text').innerText = 'About Me';
                 document.getElementById('menu-apps-text').innerText = 'Apps';
+                document.getElementById('menu-works-text').innerText = 'My Works';
+                document.getElementById('home-btn').setAttribute('aria-label', 'Home');
+                document.getElementById('home-btn').setAttribute('title', 'Home');
                 themeText.innerText = themeCheckbox.checked ? 'Dark Mode' : 'Light Mode';
             } else {
                 langBtn.innerText = 'English';
@@ -1127,6 +1144,9 @@
                 document.getElementById('home-btn-text').innerText = 'الرئيسية';
                 document.getElementById('menu-cv-text').innerText = 'نبذة عني';
                 document.getElementById('menu-apps-text').innerText = 'التطبيقات';
+                document.getElementById('menu-works-text').innerText = 'أعمالي';
+                document.getElementById('home-btn').setAttribute('aria-label', 'الرئيسية');
+                document.getElementById('home-btn').setAttribute('title', 'الرئيسية');
                 themeText.innerText = themeCheckbox.checked ? 'الوضع الليلي' : 'الوضع النهاري';
             }
         }
