@@ -807,7 +807,7 @@
             
             <div class="logo-area">
                 <span class="logo-text-top">Al-Hussein</span>
-                <span class="logo-text-bottom">Mutair<span class="logo-dash">_</span></span>
+                <span class="logo-text-bottom">Mutair<span class="logo-dash">ــــ</span></span>
             </div>
             
             <a href="work.html" class="nav-btn icon-only" id="works-btn" aria-label="أعمالي" title="أعمالي"><i class="fas fa-briefcase" aria-hidden="true"></i></a>
@@ -1051,6 +1051,11 @@
                 document.getElementById('content-apps').style.display = 'block';
                 document.getElementById('tab-apps').classList.add('active');
             }
+        }
+
+        // فتح قسم التطبيقات مباشرة عند الانتقال من صفحة الأعمال عبر الرابط #apps
+        if (window.location.hash === '#apps') {
+            showSection('apps');
         }
 
         const themeCheckbox = document.getElementById('themeCheckbox');
