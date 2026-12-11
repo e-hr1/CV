@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أعمالي | الحسين مطير</title>
+    <title>أعمالي | Al-Hussein Mutair</title>
     <meta name="description" content="معرض أعمال المهندس الحسين مطير - مشاريع وأعمال في مجال الهندسة الطبية الحيوية">
 
     <!-- الأيقونات والخطوط -->
@@ -971,7 +971,7 @@
             </div>
             
             <a href="https://cv-eng1.vercel.app/" class="back-button" id="back-button">
-                <i class="fas fa-arrow-right"></i>
+                <i class="fas fa-arrow-right" id="back-icon"></i>
                 <span id="back-btn-text">رجوع</span>
             </a>
         </div>
@@ -1002,8 +1002,8 @@
             databaseURL: "https://ko-fb-620c9-default-rtdb.firebaseio.com",
             projectId: "ko-fb-620c9",
             storageBucket: "ko-fb-620c9.appspot.com",
-            messagingSenderId: "134906410814",
-            appId: "1:134906410814:android:833ac85049d0c71a055e6f"
+            messagingSenderId: "1099282550192",
+            appId: "1:1099282550192:web:1b9e2b7a7f3d4c5e6f7g8h"
         };
 
         firebase.initializeApp(firebaseConfig);
@@ -1129,7 +1129,6 @@
                 document.getElementById('page-title').innerText = 'My Portfolio';
                 document.getElementById('page-subtitle').innerText = 'Some projects and works in biomedical engineering';
                 document.getElementById('back-btn-text').innerText = 'Back';
-                document.getElementById('home-btn-text').innerText = 'Home';
                 document.getElementById('menu-cv-text').innerText = 'About Me';
                 document.getElementById('menu-apps-text').innerText = 'Apps';
                 document.getElementById('menu-works-text').innerText = 'My Works';
@@ -1141,13 +1140,35 @@
                 document.getElementById('page-title').innerText = 'معرض أعمالي';
                 document.getElementById('page-subtitle').innerText = 'بعض المشاريع والأعمال في مجال الهندسة الطبية';
                 document.getElementById('back-btn-text').innerText = 'رجوع';
-                document.getElementById('home-btn-text').innerText = 'الرئيسية';
                 document.getElementById('menu-cv-text').innerText = 'نبذة عني';
                 document.getElementById('menu-apps-text').innerText = 'التطبيقات';
                 document.getElementById('menu-works-text').innerText = 'أعمالي';
                 document.getElementById('home-btn').setAttribute('aria-label', 'الرئيسية');
                 document.getElementById('home-btn').setAttribute('title', 'الرئيسية');
                 themeText.innerText = themeCheckbox.checked ? 'الوضع الليلي' : 'الوضع النهاري';
+            }
+
+            // الأسهم: العربية تشير لليسار، الإنجليزية تشير لليمين
+            document.querySelectorAll('.drawer-item i').forEach(icon => {
+                if (currentLang === 'en') {
+                    icon.classList.remove('fa-arrow-left');
+                    icon.classList.add('fa-arrow-right');
+                } else {
+                    icon.classList.remove('fa-arrow-right');
+                    icon.classList.add('fa-arrow-left');
+                }
+            });
+
+            // زر الرجوع
+            const backIcon = document.getElementById('back-icon');
+            if (backIcon) {
+                if (currentLang === 'en') {
+                    backIcon.classList.remove('fa-arrow-right');
+                    backIcon.classList.add('fa-arrow-left');
+                } else {
+                    backIcon.classList.remove('fa-arrow-left');
+                    backIcon.classList.add('fa-arrow-right');
+                }
             }
         }
 
@@ -1188,14 +1209,13 @@
 
                 // ترتيب من الأحدث
                 works.reverse().forEach((work, index) => {
-                    const title = lang === 'ar' ? work.title_ar : work.title_en;
-                    const desc = lang === 'ar' ? work.desc_ar : work.desc_en;
+                    const title = lang === 'ar' ? (work.title_ar || '') : (work.title_en || work.title_ar || '');
+                    const desc = lang === 'ar' ? (work.desc_ar || '') : (work.desc_en || work.desc_ar || '');
                     const readMoreText = lang === 'ar' ? 'قراءة المزيد' : 'Read more';
-                    const readLessText = lang === 'ar' ? 'قراءة أقل' : 'Read less';
-                    const images = work.images || ["https://via.placeholder.com/800x500"];
+                    const images = work.images || [];
 
                     // تحويل Markdown إلى HTML
-                    const descHtml = marked.parse(desc || '');
+                    const descHtml = desc ? marked.parse(desc) : '';
 
                     const card = document.createElement('div');
                     card.className = 'work-card animate';
@@ -1203,7 +1223,9 @@
                     
                     // Create image grid
                     let imagesHTML = '';
-                    if (images.length === 1) {
+                    if (images.length === 0) {
+                        imagesHTML = '';
+                    } else if (images.length === 1) {
                         imagesHTML = `<img src="${images[0]}" class="work-image" alt="${title}" data-index="0" loading="lazy">`;
                     } else {
                         imagesHTML = `<div class="work-images-grid" data-count="${images.length}">`;
@@ -1262,6 +1284,8 @@
                 // Check if content is actually truncated
                 if (desc.scrollHeight <= desc.clientHeight) {
                     readMoreBtn.style.display = 'none';
+                } else {
+                    readMoreBtn.style.display = 'inline-block';
                 }
                 
                 readMoreBtn.addEventListener('click', function(e) {
@@ -1290,20 +1314,9 @@
         function setupImageGallery() {
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightboxImg');
-            const lightboxClose = document.getElementById('lightboxClose');
-            const lightboxPrev = document.getElementById('lightboxPrev');
-            const lightboxNext = document.getElementById('lightboxNext');
             
             let currentImages = [];
             let currentIndex = 0;
-            
-            // Remove old listeners by cloning and replacing
-            const newLightboxClose = lightboxClose.cloneNode(true);
-            lightboxClose.parentNode.replaceChild(newLightboxClose, lightboxClose);
-            const newLightboxPrev = lightboxPrev.cloneNode(true);
-            lightboxPrev.parentNode.replaceChild(newLightboxPrev, lightboxPrev);
-            const newLightboxNext = lightboxNext.cloneNode(true);
-            lightboxNext.parentNode.replaceChild(newLightboxNext, lightboxNext);
             
             // Open lightbox
             document.querySelectorAll('.work-image').forEach(img => {
@@ -1317,33 +1330,60 @@
                     document.body.style.overflow = 'hidden';
                 });
             });
-            
-            // Close
-            document.getElementById('lightboxClose').addEventListener('click', () => {
+        }
+
+        // Setup lightbox controls once (outside setupImageGallery to avoid duplicates)
+        (function initLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxClose = document.getElementById('lightboxClose');
+            const lightboxPrev = document.getElementById('lightboxPrev');
+            const lightboxNext = document.getElementById('lightboxNext');
+
+            let allImages = [];
+            let allIndex = 0;
+
+            function getCurrentImages() {
+                return allImages;
+            }
+
+            // Override: we need global tracking
+            window.__lightboxImages = [];
+            window.__lightboxIndex = 0;
+
+            // Patch click for images (done in setupImageGallery, but track globally)
+            document.addEventListener('click', (e) => {
+                if (e.target.classList && e.target.classList.contains('work-image')) {
+                    const workCard = e.target.closest('.work-card');
+                    window.__lightboxImages = Array.from(workCard.querySelectorAll('.work-image')).map(im => im.src);
+                    window.__lightboxIndex = parseInt(e.target.dataset.index) || 0;
+                }
+            }, true);
+
+            lightboxClose.addEventListener('click', () => {
                 lightbox.classList.remove('active');
                 document.body.style.overflow = '';
             });
-            
-            // Navigation
-            document.getElementById('lightboxPrev').addEventListener('click', () => {
-                currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
-                lightboxImg.src = currentImages[currentIndex];
+
+            lightboxPrev.addEventListener('click', () => {
+                if (window.__lightboxImages.length === 0) return;
+                window.__lightboxIndex = (window.__lightboxIndex - 1 + window.__lightboxImages.length) % window.__lightboxImages.length;
+                lightboxImg.src = window.__lightboxImages[window.__lightboxIndex];
             });
-            
-            document.getElementById('lightboxNext').addEventListener('click', () => {
-                currentIndex = (currentIndex + 1) % currentImages.length;
-                lightboxImg.src = currentImages[currentIndex];
+
+            lightboxNext.addEventListener('click', () => {
+                if (window.__lightboxImages.length === 0) return;
+                window.__lightboxIndex = (window.__lightboxIndex + 1) % window.__lightboxImages.length;
+                lightboxImg.src = window.__lightboxImages[window.__lightboxIndex];
             });
-            
-            // Click outside
+
             lightbox.addEventListener('click', (e) => {
                 if (e.target === lightbox) {
                     lightbox.classList.remove('active');
                     document.body.style.overflow = '';
                 }
             });
-            
-            // Keyboard
+
             document.addEventListener('keydown', (e) => {
                 if (!lightbox.classList.contains('active')) return;
                 
@@ -1351,14 +1391,16 @@
                     lightbox.classList.remove('active');
                     document.body.style.overflow = '';
                 } else if (e.key === 'ArrowLeft') {
-                    currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
-                    lightboxImg.src = currentImages[currentIndex];
+                    if (window.__lightboxImages.length === 0) return;
+                    window.__lightboxIndex = (window.__lightboxIndex - 1 + window.__lightboxImages.length) % window.__lightboxImages.length;
+                    lightboxImg.src = window.__lightboxImages[window.__lightboxIndex];
                 } else if (e.key === 'ArrowRight') {
-                    currentIndex = (currentIndex + 1) % currentImages.length;
-                    lightboxImg.src = currentImages[currentIndex];
+                    if (window.__lightboxImages.length === 0) return;
+                    window.__lightboxIndex = (window.__lightboxIndex + 1) % window.__lightboxImages.length;
+                    lightboxImg.src = window.__lightboxImages[window.__lightboxIndex];
                 }
             });
-        }
+        })();
 
         // =============================================
         // Initialize
