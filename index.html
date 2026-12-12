@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -273,4 +274,1036 @@ href="https://raw.githubusercontent.com/e-hr1/CV/refs/heads/main/icon_favicon.we
             border-radius: 50%;
             background: var(--glass-bg);
             backdrop-filter: var(--glass-blur);
-            border: 1px solid v
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--glass-shadow);
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* عند فتح القائمة ينتقل نفس الزر خارج حاوية الصفحة ليظهر فوق الـ Drawer */
+        .menu-btn.menu-btn-floating {
+            position: fixed;
+            z-index: 10000;
+        }
+
+        /* إدارة الأيقونات داخل الزر */
+        .menu-btn .icon-bars,
+        .menu-btn .icon-times {
+            position: absolute;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .menu-btn .icon-bars { opacity: 1; transform: rotate(0deg); }
+        .menu-btn .icon-times { opacity: 0; transform: rotate(-90deg); }
+
+        .menu-btn.active .icon-bars { opacity: 0; transform: rotate(90deg); }
+        .menu-btn.active .icon-times { opacity: 1; transform: rotate(0deg); }
+
+        /* القائمة الجانبية (Drawer) */
+        .drawer-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .drawer-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 80%;
+            max-width: 320px;
+            height: 100vh;
+            height: 100dvh;
+            max-height: 100vh;
+            max-height: 100dvh;
+            box-sizing: border-box;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            background: var(--drawer-bg);
+            border-left: 1px solid var(--drawer-border);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            transform: translateX(100%);
+            transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0s linear 0.48s;
+            visibility: hidden;
+            z-index: 150; /* زر X العائم يبقى فوق القائمة */
+            display: flex;
+            flex-direction: column;
+            padding: calc(90px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px));
+            color: var(--drawer-text);
+        }
+
+        [dir="ltr"] .drawer {
+            right: auto;
+            left: 0;
+            border-left: none;
+            border-right: 1px solid var(--drawer-border);
+            transform: translateX(-100%);
+            box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+        }
+
+        .drawer.active {
+            transform: translateX(0);
+            visibility: visible;
+            transition-delay: 0s;
+        }
+
+        .drawer-menu {
+            list-style: none;
+            flex: 0 0 auto;
+            width: 100%;
+        }
+
+        /* ظهور عناصر القائمة بانسيابية دون أن تتجاوز حدود الشاشة */
+        .drawer-item {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.28s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+        }
+
+        .drawer.active .drawer-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .drawer.active .drawer-item:nth-child(1) { transition-delay: 0.08s; }
+        .drawer.active .drawer-item:nth-child(2) { transition-delay: 0.14s; }
+        .drawer.active .drawer-item:nth-child(3) { transition-delay: 0.20s; }
+
+        .drawer-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10px;
+            border-bottom: 1px solid var(--drawer-border);
+            font-size: 1.2rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .drawer-item:hover {
+            background: var(--drawer-hover);
+            padding-right: 15px;
+        }
+
+        [dir="ltr"] .drawer-item:hover {
+            padding-right: 10px;
+            padding-left: 15px;
+        }
+
+        .drawer-item i {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .drawer-controls {
+            margin-top: auto;
+            padding-top: 20px;
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: flex-end;
+        }
+        
+        [dir="ltr"] .drawer-controls {
+            align-items: flex-start;
+        }
+
+        .lang-switch {
+            background: var(--drawer-hover);
+            border: 1px solid var(--drawer-border);
+            color: var(--drawer-text);
+            padding: 10px 25px;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .lang-switch:hover { background: rgba(59, 130, 246, 0.2); }
+
+        @media (max-height: 560px) {
+            .drawer {
+                padding-top: calc(72px + env(safe-area-inset-top, 0px));
+                padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+            }
+            .drawer-item { padding-top: 14px; padding-bottom: 14px; }
+            .drawer-controls { gap: 10px; padding-top: 14px; }
+        }
+
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: var(--drawer-hover);
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 1px solid var(--drawer-border);
+        }
+        .theme-switch-wrapper span {
+            font-size: 1rem;
+        }
+        .theme-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+        .theme-switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #cbd5e1;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .dark-mode .slider {
+            background-color: #4a5568;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px; width: 18px;
+            left: 4px; bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--primary); }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        /* الصفحة الرئيسية */
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .profile-img-wrapper {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(180deg, #00d2ff 0%, #3a7bd5 50%, #2a5298 100%);
+            box-shadow: 0 0 20px var(--primary-glow);
+            margin-bottom: 25px;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--bg-color);
+        }
+
+        .main-name {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .job-title {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .bio-text {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 25px;
+            padding: 0 10px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px var(--primary-glow);
+        }
+
+        .tabs-container {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: var(--radius-sm);
+            display: flex;
+            padding: 6px;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 15px;
+            z-index: 90;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 0;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1);
+            font-weight: 700;
+        }
+
+        .cv-section {
+            display: none;
+            padding-bottom: 40px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cv-card, .app-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 10px;
+        }
+
+        .card-header i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .timeline {
+            position: relative;
+            padding-right: 15px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            height: 100%; width: 2px;
+            background-color: var(--primary);
+            opacity: 0.3;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 6px; right: -19px;
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            border: 2px solid var(--bg-color);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            white-space: pre-line;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-chip {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            background: rgba(128, 128, 128, 0.05);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+        }
+
+        .contact-icon {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex; align-items: center; justify-content: center;
+            margin-left: 12px;
+        }
+
+        .app-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .app-icon-mockup {
+            width: 104px;
+            height: 104px;
+            flex: 0 0 104px;
+            overflow: hidden;
+            border-radius: 24px;
+            background: var(--bg-color);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 24px rgba(0,0,0,.12);
+        }
+        .app-icon-mockup img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .app-info { flex: 1 1 220px; min-width: 0; }
+        .app-name { font-size: 1.25rem; font-weight: 800; margin-bottom: 7px; }
+        .app-desc { color: var(--text-muted); font-size: .95rem; line-height: 1.8; }
+        .app-actions { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+        .app-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 44px;
+            padding: 10px 18px;
+            border-radius: 13px;
+            color: #fff;
+            background: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform .25s ease, box-shadow .25s ease;
+            box-shadow: 0 6px 18px var(--primary-glow);
+        }
+        .app-link:hover { transform: translateY(-2px); box-shadow: 0 9px 22px var(--primary-glow); }
+        .app-link.secondary { color: var(--text-main); background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: none; }
+        @media (max-width: 480px) {
+            .app-card { gap: 14px; padding: 16px; }
+            .app-icon-mockup { width: 82px; height: 82px; flex-basis: 82px; border-radius: 19px; }
+            .app-info { flex-basis: calc(100% - 100px); }
+            .app-actions { flex-direction: column; }
+            .app-link { width: 100%; }
+        }
+
+        .copied-notification {
+            position: fixed;
+            bottom: 20px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            opacity: 0; visibility: hidden;
+            transition: 0.3s;
+            z-index: 1000;
+        }
+        .copied-notification.show { opacity: 1; visibility: visible; }
+
+    </style>
+</head>
+<body>
+
+    <div class="liquid-glass-loader"></div>
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+    
+    <div class="drawer" id="drawer" aria-hidden="true">
+        <ul class="drawer-menu">
+            <li class="drawer-item" onclick="showSection('cv'); toggleDrawer()">
+                <span id="menu-cv-text">نبذة عني</span>
+                <i class="fas fa-arrow-left"></i>
+            </li>
+            <li class="drawer-item" onclick="showSection('apps'); toggleDrawer()">
+                <span id="menu-apps-text">التطبيقات</span>
+                <i class="fas fa-arrow-left"></i>
+            </li>
+            <li class="drawer-item" onclick="window.location.href='work.html'">
+                <span id="menu-works-text">أعمالي</span>
+                <i class="fas fa-arrow-left"></i>
+            </li>
+        </ul>
+
+        <div class="drawer-controls">
+            <button class="lang-switch" onclick="toggleLanguage()" id="langBtn">English</button>
+            <div class="theme-switch-wrapper">
+                <span id="theme-text">الوضع الليلي</span>
+                <label class="theme-switch">
+                    <input type="checkbox" id="themeCheckbox" onchange="toggleDarkMode()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-container">
+        
+        <!-- الشريط العلوي: يبقى فوق كل شيء بفضل z-index -->
+        <div class="top-nav">
+            <button class="menu-btn" id="menuBtn" onclick="toggleDrawer()" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer">
+                <i class="fas fa-bars-staggered icon-bars"></i>
+                <i class="fas fa-times icon-times"></i>
+            </button>
+            
+            <div class="logo-area">
+                <span class="logo-text-top">Al-Hussein</span>
+                <span class="logo-text-bottom">Mutair<span class="logo-dash">ــــ</span></span>
+            </div>
+            
+            <a href="work.html" class="nav-btn icon-only" id="works-btn" aria-label="أعمالي" title="أعمالي"><i class="fas fa-briefcase" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="profile-section">
+            <div class="profile-img-wrapper">
+    <img
+        src="https://drive.google.com/thumbnail?id=1pCdEDpvrKlip3zHJ4dNbQXwrL3Bb0oPl&sz=w1000"
+        alt="Al-Hussein Mutair"
+        class="profile-img"
+        referrerpolicy="no-referrer"
+    >
+            </div>
+            
+            <h1 class="main-name" id="main-name">الحسين عبدالرحمن محمد مطير</h1>
+            <h2 class="job-title" id="job-title">مهندس معدات طبية</h2>
+            
+            <p class="bio-text" id="bio-text">
+                مهندس معدات طبية، شغوف بالبرمجة والتكنولوجيا والهندسة الطبية.<br>
+                أسعى إلى دمج البرمجيات بالحلول الطبية، وتطوير مهاراتي في الابتكار والتقنيات الحديثة لخدمة القطاع الصحي.
+            </p>
+
+            <div class="social-links">
+                <a href="https://www.facebook.com/Mutair1?mibextid=ZbWKwL" target="_blank" class="social-icon" title="فيسبوك">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/h_11_11_hr?fqnt=MXhkb3ozNHBmbzN3ZA==" target="_blank" class="social-icon" title="إنستغرام">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://t.me/MedAtlas1" target="_blank" class="social-icon" title="تيليجرام">
+                    <i class="fab fa-telegram-plane"></i>
+                </a>
+                <a href="https://www.youtube.com/" target="_blank" class="social-icon" title="يوتيوب">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="showSection('cv')" id="tab-cv">نبذة عني</button>
+            <button class="tab-btn" onclick="showSection('apps')" id="tab-apps">التطبيقات</button>
+        </div>
+
+        <div id="content-cv" class="cv-section" style="display: block;">
+            <div class="cv-card">
+                <div class="card-header">
+                    <i class="fas fa-user"></i>
+                    <h2 class="card-title" id="cv-about-title">الهدف الوظيفي</h2>
+                </div>
+                <p class="timeline-desc" id="cv-about-text">مهندس معدات طبية حاصل على درجة البكالوريوس في هندسة المعدات الطبية، ولديّ معرفة واسعة بصيانة الأجهزة الطبية وفحصها. أمتلك القدرة على إجراء الفحص، وتشخيص الأعطال، والمعايرة الأساسية لبعض الأجهزة الطبية، مع التركيز الشديد على تطبيق إجراءات السلامة والجودة. أهدف إلى تطوير مهاراتي التقنية، والمساهمة في تحسين كفاءة الأجهزة الطبية، ودعم جودة خدمات الرعاية الصحية.</p>
+            </div>
+
+            <div class="cv-card">
+                <div class="card-header">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2 class="card-title" id="cv-edu-title">المؤهلات العلمية</h2>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date" id="cv-edu-date-1">2024 - 2025</div>
+                        <h3 class="timeline-title" id="cv-degree-1">بكالوريوس هندسة المعدات الطبية</h3>
+                        <p class="timeline-desc" id="cv-uni-1">الكلية التخصصية الحديثة</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date" id="cv-edu-date-2">2024-02-18</div>
+                        <h3 class="timeline-title" id="cv-degree-2">مقدمة الى البرمجة باستخدام لغة بايثون</h3>
+                        <p class="timeline-desc" id="cv-uni-2">منصة إدراك</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date" id="cv-edu-date-3">2021 - 2020</div>
+                        <h3 class="timeline-title" id="cv-degree-3">ثانوية عامة</h3>
+                        <p class="timeline-desc" id="cv-uni-3">مدرسة النجاح بالحضن</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cv-card">
+                <div class="card-header">
+                    <i class="fas fa-briefcase"></i>
+                    <h2 class="card-title" id="cv-exp-title">الخبرات المهنية</h2>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date" id="cv-exp-date-1">المدة: 6 أشهر</div>
+                        <h3 class="timeline-title" id="cv-exp-org-1">مركز ميديكال إنج – صنعاء، اليمن</h3>
+                        <p class="timeline-desc" id="cv-exp-desc-1">متدرب في هندسة المعدات الطبية
+- فحص وصيانة وتشخيص الأعطال الأساسية في أجهزة المختبرات، وأجهزة وحدات العناية المركزة، والأجهزة الطبية التشخيصية.
+- المساعدة في تنفيذ عمليات الفحص الدوري وإجراءات المعايرة تحت إشراف مهندسين متخصصين.</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-date" id="cv-exp-date-2">المدة: شهر واحد</div>
+                        <h3 class="timeline-title" id="cv-exp-org-2">المركز الوطني لمختبرات الصحة العامة المركزية – صنعاء، اليمن</h3>
+                        <p class="timeline-desc" id="cv-exp-desc-2">متدرب في هندسة المعدات الطبية
+- المشاركة في أعمال الصيانة الوقائية والتصحيحية لأجهزة المختبرات والأجهزة التشخيصية.
+- تطبيق إجراءات استكشاف الأعطال وإصلاحها وتنفيذ أعمال الإصلاح الفني تحت الإشراف المباشر للمهندسين المختصين.</p>
+                    </div>
+                                            
+                    <div class="timeline-item">
+                        <div class="timeline-date" id="cv-exp-date-3">المدة: شهر واحد</div>
+                        <h3 class="timeline-title" id="cv-exp-org-3">مستشفى فلسطين للأمومة والطفولة – صنعاء، اليمن</h3>
+                        <p class="timeline-desc" id="cv-exp-desc-3">متدرب في هندسة المعدات الطبية
+- فحص وتشخيص أعطال الأجهزة في المختبرات، ووحدات العناية المركزة، وأنظمة التصوير الطبي التشخيصي.
+- المساعدة في تركيب الأجهزة، واختبار أدائها التشغيلي، وتوثيق إجراءات الصيانة.</p>
+                    </div>
+    
+                    <div class="timeline-item">
+                        <div class="timeline-date" id="cv-exp-date-4">المدة: شهر واحد</div>
+                        <h3 class="timeline-title" id="cv-exp-org-4">مستشفى الثورة العام – صنعاء، اليمن</h3>
+                        <p class="timeline-desc" id="cv-exp-desc-4">متطوع في هندسة المعدات الطبية
+- دعم الفرق الفنية في صيانة ومعايرة وإصلاح الأجهزة الطبية الحيوية في المستشفى.
+- توثيق أعمال الصيانة والمساعدة في تنفيذ المهام اليومية لقسم هندسة المعدات الطبية.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cv-card">
+                <div class="card-header">
+                    <i class="fas fa-tools"></i>
+                    <h2 class="card-title" id="cv-skills-title">المهارات والقدرات</h2>
+                </div>
+                <div class="skills-container">
+                    <div class="skill-chip" id="cv-skill-1">صيانة وإصلاح المعدات الطبية</div>
+                    <div class="skill-chip" id="cv-skill-2">تشخيص أنظمة المختبرات والأجهزة التشخيصية</div>
+                    <div class="skill-chip" id="cv-skill-3">معايرة أجهزة وحدات العناية المركزة (ICU)</div>
+                    <div class="skill-chip" id="cv-skill-4">الصيانة الوقائية والتصحيحية</div>
+                    <div class="skill-chip" id="cv-skill-5">فحص واختبار سلامة الأجهزة الطبية</div>
+                    <div class="skill-chip" id="cv-skill-6">تشخيص أعطال الأجهزة وتحليل الدوائر الإلكترونية</div>
+                    <div class="skill-chip" id="cv-skill-7">إعداد الوثائق والتقارير الفنية</div>
+                    <div class="skill-chip" id="cv-skill-8">إدارة الوقت وتنظيم الأولويات</div>
+                    <div class="skill-chip" id="cv-skill-9">إجادة استخدام Microsoft Office</div>
+                </div>
+            </div>
+
+            <div class="cv-card">
+                <div class="card-header">
+                    <i class="fas fa-language"></i>
+                    <h2 class="card-title" id="cv-lang-title">اللغات</h2>
+                </div>
+                <div class="skills-container">
+                    <div class="skill-chip" id="cv-lang-1">العربية</div>
+                    <div class="skill-chip" id="cv-lang-2">الإنجليزية</div>
+                </div>
+            </div>
+
+            <div class="cv-card">
+                <div class="card-header">
+                    <i class="fas fa-envelope"></i>
+                    <h2 class="card-title" id="cv-contact-title">التواصل</h2>
+                </div>
+                <div class="contact-item" onclick="copyToClipboard('HusseinMutair690@gmail.com', 'تم نسخ البريد الإلكتروني')">
+                    <div class="contact-icon"><i class="fas fa-at"></i></div>
+                    <span class="contact-text">HusseinMutair690</span>
+                    <i class="fas fa-copy action-icon" style="margin-right: auto; color: var(--text-muted);"></i>
+                </div>
+                <div class="contact-item" onclick="copyToClipboard('772918690', 'تم نسخ رقم الهاتف')">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <span class="contact-text">772918690</span>
+                    <i class="fas fa-copy action-icon" style="margin-right: auto; color: var(--text-muted);"></i>
+                </div>
+                <div class="contact-item" onclick="window.open('https://maps.google.com?q=اليمن - صنعاء', '_blank')">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <span class="contact-text">اليمن - صنعاء</span>
+                    <i class="fas fa-external-link-alt action-icon" style="margin-right: auto; color: var(--text-muted);"></i>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-apps" class="cv-section">
+            <div class="app-card">
+                <div class="app-icon-mockup">
+                    <img src="https://play-lh.googleusercontent.com/VTy4fFVwqdQRyLH1MWk2HhPRFDOq06Q7NRJQGUtcfz4P78r9XzS9kbUIcDfuUs0kTmZZvI2Le1nHNXsWwLn7KUc" alt="MedAtlas app logo" loading="lazy">
+                </div>
+                <div class="app-info">
+                    <div class="app-name">MedAtlas</div>
+                    <div class="app-desc" id="medatlas-description">موسوعة تعليمية للأجهزة الطبية تضم أكثر من 80 جهازًا، مع معلومات عن المكونات ومبادئ العمل، وتعمل دون اتصال بالإنترنت.</div>
+                </div>
+                <div class="app-actions">
+                    <a class="app-link" href="https://meatlas1.vercel.app/" target="_blank" rel="noopener noreferrer" id="medatlas-open-link">
+                        <i class="fas fa-download" aria-hidden="true"></i>
+                        <span id="medatlas-link-text">Android و iOS</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="copied-notification" id="copiedNotification"></div>
+
+    <script>
+        let menuBtnPlaceholder = null;
+
+        function toggleDrawer(forceState) {
+            const drawer = document.getElementById('drawer');
+            const overlay = document.getElementById('drawerOverlay');
+            const menuBtn = document.getElementById('menuBtn');
+            const isActive = typeof forceState === 'boolean'
+                ? forceState
+                : !drawer.classList.contains('active');
+
+            if (isActive && !menuBtn.classList.contains('menu-btn-floating')) {
+                // نحفظ مكان الزر الأصلي ثم ننقل نفس العنصر إلى body
+                // حتى لا يمنعه ترتيب الطبقات داخل mobile-container من الظهور فوق القائمة.
+                const rect = menuBtn.getBoundingClientRect();
+                menuBtnPlaceholder = document.createComment('menu button position');
+                menuBtn.parentNode.insertBefore(menuBtnPlaceholder, menuBtn);
+                document.body.appendChild(menuBtn);
+                menuBtn.style.top = rect.top + 'px';
+                menuBtn.style.left = rect.left + 'px';
+                menuBtn.style.width = rect.width + 'px';
+                menuBtn.style.height = rect.height + 'px';
+                menuBtn.classList.add('menu-btn-floating');
+            }
+
+            drawer.classList.toggle('active', isActive);
+            drawer.setAttribute('aria-hidden', String(!isActive));
+            overlay.classList.toggle('active', isActive);
+            menuBtn.classList.toggle('active', isActive);
+            menuBtn.setAttribute('aria-expanded', String(isActive));
+            menuBtn.setAttribute('aria-label', isActive ? 'إغلاق القائمة' : 'فتح القائمة');
+
+            if (!isActive && menuBtn.classList.contains('menu-btn-floating')) {
+                menuBtn.classList.remove('menu-btn-floating');
+                menuBtn.style.top = '';
+                menuBtn.style.left = '';
+                menuBtn.style.width = '';
+                menuBtn.style.height = '';
+                if (menuBtnPlaceholder && menuBtnPlaceholder.parentNode) {
+                    menuBtnPlaceholder.parentNode.insertBefore(menuBtn, menuBtnPlaceholder);
+                    menuBtnPlaceholder.remove();
+                }
+                menuBtnPlaceholder = null;
+            }
+        }
+
+        function showSection(sectionName) {
+            document.querySelectorAll('.cv-section').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            if (sectionName === 'cv') {
+                document.getElementById('content-cv').style.display = 'block';
+                document.getElementById('tab-cv').classList.add('active');
+            } else if (sectionName === 'apps') {
+                document.getElementById('content-apps').style.display = 'block';
+                document.getElementById('tab-apps').classList.add('active');
+            }
+        }
+
+        // فتح قسم التطبيقات مباشرة عند الانتقال من صفحة الأعمال عبر الرابط #apps
+        if (window.location.hash === '#apps') {
+            showSection('apps');
+        }
+
+        const themeCheckbox = document.getElementById('themeCheckbox');
+        const themeText = document.getElementById('theme-text');
+        const savedTheme = localStorage.getItem('theme');
+        
+        if (savedTheme === 'light') {
+            document.body.classList.remove('dark-mode');
+            themeCheckbox.checked = false;
+            themeText.innerText = 'الوضع النهاري';
+        } else {
+            document.body.classList.add('dark-mode');
+            themeCheckbox.checked = true;
+            themeText.innerText = 'الوضع الليلي';
+        }
+
+        function toggleDarkMode() {
+            if (themeCheckbox.checked) {
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+                themeText.innerText = currentLang === 'ar' ? 'الوضع الليلي' : 'Dark Mode';
+            } else {
+                document.body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light');
+                themeText.innerText = currentLang === 'ar' ? 'الوضع النهاري' : 'Light Mode';
+            }
+        }
+
+        let currentLang = localStorage.getItem('lang') || 'ar';
+        const langBtn = document.getElementById('langBtn');
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('lang', currentLang);
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            if (currentLang === 'en') {
+                langBtn.innerText = 'العربية';
+                document.getElementById('works-btn').setAttribute('aria-label', 'My Work');
+                document.getElementById('works-btn').setAttribute('title', 'My Work');
+                document.getElementById('menu-works-text').innerText = 'My Work';
+                document.getElementById('main-name').innerText = 'Al-Hussein Abdulrahman Mohammed Mutair';
+                document.getElementById('job-title').innerText = 'Biomedical Equipment Engineer';
+                document.getElementById('bio-text').innerHTML = 'Biomedical Equipment Engineer, passionate about programming, technology, and biomedical engineering.<br>I strive to integrate software with medical solutions, developing my skills in innovation and modern technologies to serve the healthcare sector.';
+                
+                document.getElementById('tab-cv').innerText = 'About Me';
+                document.getElementById('tab-apps').innerText = 'Apps';
+                document.getElementById('menu-cv-text').innerText = 'About Me';
+                document.getElementById('menu-apps-text').innerText = 'Apps';
+                themeText.innerText = themeCheckbox.checked ? 'Dark Mode' : 'Light Mode';
+
+                document.getElementById('medatlas-description').innerText = 'An educational encyclopedia of medical devices featuring 80+ devices, their components and working principles. Available offline.';
+                document.getElementById('medatlas-link-text').innerText = 'Android & iOS';
+
+                document.getElementById('cv-about-title').innerText = 'Career Objective';
+                document.getElementById('cv-about-text').innerText = "Biomedical Equipment Engineer with a Bachelor's degree in Biomedical Equipment Engineering. I have extensive knowledge in medical device maintenance and inspection. I am capable of performing inspections, troubleshooting, and basic calibration of some medical devices, with a strong focus on applying safety and quality procedures. I aim to develop my technical skills, contribute to improving the efficiency of medical devices, and support the quality of healthcare services.";
+                
+                document.getElementById('cv-edu-title').innerText = 'Education';
+                document.getElementById('cv-edu-date-1').innerText = '2024 - 2025';
+                document.getElementById('cv-degree-1').innerText = 'B.Sc. in Biomedical Equipment Engineering';
+                document.getElementById('cv-uni-1').innerText = 'Modern Specialized College';
+                document.getElementById('cv-edu-date-2').innerText = '2024-02-18';
+                document.getElementById('cv-degree-2').innerText = 'Introduction to Programming with Python';
+                document.getElementById('cv-uni-2').innerText = 'Edraak Platform';
+                document.getElementById('cv-edu-date-3').innerText = '2021 - 2020';
+                document.getElementById('cv-degree-3').innerText = 'High School Diploma';
+                document.getElementById('cv-uni-3').innerText = 'Al-Najah School in Hadhn';
+
+                document.getElementById('cv-exp-title').innerText = 'Professional Experience';
+                document.getElementById('cv-exp-date-1').innerText = 'Duration: 6 Months';
+                document.getElementById('cv-exp-org-1').innerText = 'Medical Eng Center – Sana\'a, Yemen';
+                document.getElementById('cv-exp-desc-1').innerText = 'Biomedical Engineering Intern\n- Inspected, maintained, and diagnosed basic faults in laboratory equipment, ICU devices, and diagnostic medical devices.\n- Assisted in routine inspections and calibration procedures under the supervision of specialized engineers.';
+                
+                document.getElementById('cv-exp-date-2').innerText = 'Duration: 1 Month';
+                document.getElementById('cv-exp-org-2').innerText = 'National Center for Central Public Health Laboratories – Sana\'a, Yemen';
+                document.getElementById('cv-exp-desc-2').innerText = 'Biomedical Engineering Intern\n- Participated in preventive and corrective maintenance of laboratory and diagnostic equipment.\n- Applied troubleshooting procedures and performed technical repairs under direct supervision.';
+                
+                document.getElementById('cv-exp-date-3').innerText = 'Duration: 1 Month';
+                document.getElementById('cv-exp-org-3').innerText = 'Palestine Hospital for Motherhood and Childhood – Sana\'a, Yemen';
+                document.getElementById('cv-exp-desc-3').innerText = 'Biomedical Engineering Intern\n- Inspected and diagnosed equipment faults in laboratories, ICUs, and diagnostic imaging systems.\n- Assisted in equipment installation, operational performance testing, and maintenance documentation.';
+                
+                document.getElementById('cv-exp-date-4').innerText = 'Duration: 1 Month';
+                document.getElementById('cv-exp-org-4').innerText = 'Al-Thawra General Hospital – Sana\'a, Yemen';
+                document.getElementById('cv-exp-desc-4').innerText = 'Biomedical Engineering Volunteer\n- Supported technical teams in the maintenance, calibration, and repair of biomedical equipment.\n- Documented maintenance work and assisted in daily tasks of the biomedical engineering department.';
+
+                document.getElementById('cv-skills-title').innerText = 'Skills & Abilities';
+                document.getElementById('cv-skill-1').innerText = 'Medical equipment maintenance and repair';
+                document.getElementById('cv-skill-2').innerText = 'Diagnosis of laboratory systems and diagnostic devices';
+                document.getElementById('cv-skill-3').innerText = 'Calibration of ICU devices';
+                document.getElementById('cv-skill-4').innerText = 'Preventive and corrective maintenance';
+                document.getElementById('cv-skill-5').innerText = 'Inspection and safety testing of medical devices';
+                document.getElementById('cv-skill-6').innerText = 'Troubleshooting and electronic circuit analysis';
+                document.getElementById('cv-skill-7').innerText = 'Technical documentation and reporting';
+                document.getElementById('cv-skill-8').innerText = 'Time management and prioritization';
+                document.getElementById('cv-skill-9').innerText = 'Proficient in Microsoft Office';
+
+                document.getElementById('cv-lang-title').innerText = 'Languages';
+                document.getElementById('cv-lang-1').innerText = 'Arabic';
+                document.getElementById('cv-lang-2').innerText = 'English';
+
+                document.getElementById('cv-contact-title').innerText = 'Contact';
+
+                // الإنجليزية: الأسهم تشير لليمين
+                document.querySelectorAll('.drawer-item i').forEach(icon => {
+                    icon.classList.remove('fa-arrow-left');
+                    icon.classList.add('fa-arrow-right');
+                });
+
+            } else {
+                langBtn.innerText = 'English';
+                document.getElementById('works-btn').setAttribute('aria-label', 'أعمالي');
+                document.getElementById('works-btn').setAttribute('title', 'أعمالي');
+                document.getElementById('menu-works-text').innerText = 'أعمالي';
+                document.getElementById('main-name').innerText = 'الحسين عبدالرحمن محمد مطير';
+                document.getElementById('job-title').innerText = 'مهندس معدات طبية';
+                document.getElementById('bio-text').innerHTML = 'مهندس معدات طبية، شغوف بالبرمجة والتكنولوجيا والهندسة الطبية.<br>أسعى إلى دمج البرمجيات بالحلول الطبية، وتطوير مهاراتي في الابتكار والتقنيات الحديثة لخدمة القطاع الصحي.';
+                
+                document.getElementById('tab-cv').innerText = 'نبذة عني';
+                document.getElementById('tab-apps').innerText = 'التطبيقات';
+                document.getElementById('menu-cv-text').innerText = 'نبذة عني';
+                document.getElementById('menu-apps-text').innerText = 'التطبيقات';
+                themeText.innerText = themeCheckbox.checked ? 'الوضع الليلي' : 'الوضع النهاري';
+
+                document.getElementById('medatlas-description').innerText = 'موسوعة تعليمية للأجهزة الطبية تضم أكثر من 80 جهازًا، مع معلومات عن المكونات ومبادئ العمل، وتعمل دون اتصال بالإنترنت.';
+                document.getElementById('medatlas-link-text').innerText = 'Android و iOS';
+
+                document.getElementById('cv-about-title').innerText = 'الهدف الوظيفي';
+                document.getElementById('cv-about-text').innerText = 'مهندس معدات طبية حاصل على درجة البكالوريوس في هندسة المعدات الطبية، ولديّ معرفة واسعة بصيانة الأجهزة الطبية وفحصها. أمتلك القدرة على إجراء الفحص، وتشخيص الأعطال، والمعايرة الأساسية لبعض الأجهزة الطبية، مع التركيز الشديد على تطبيق إجراءات السلامة والجودة. أهدف إلى تطوير مهاراتي التقنية، والمساهمة في تحسين كفاءة الأجهزة الطبية، ودعم جودة خدمات الرعاية الصحية.';
+                
+                document.getElementById('cv-edu-title').innerText = 'المؤهلات العلمية';
+                document.getElementById('cv-edu-date-1').innerText = '2024 - 2025';
+                document.getElementById('cv-degree-1').innerText = 'بكالوريوس هندسة المعدات الطبية';
+                document.getElementById('cv-uni-1').innerText = 'الكلية التخصصية الحديثة';
+                document.getElementById('cv-edu-date-2').innerText = '2024-02-18';
+                document.getElementById('cv-degree-2').innerText = 'مقدمة الى البرمجة باستخدام لغة بايثون';
+                document.getElementById('cv-uni-2').innerText = 'منصة إدراك';
+                document.getElementById('cv-edu-date-3').innerText = '2021 - 2020';
+                document.getElementById('cv-degree-3').innerText = 'ثانوية عامة';
+                document.getElementById('cv-uni-3').innerText = 'مدرسة النجاح بالحضن';
+
+                document.getElementById('cv-exp-title').innerText = 'الخبرات المهنية';
+                document.getElementById('cv-exp-date-1').innerText = 'المدة: 6 أشهر';
+                document.getElementById('cv-exp-org-1').innerText = 'مركز ميديكال إنج – صنعاء، اليمن';
+                document.getElementById('cv-exp-desc-1').innerText = 'متدرب في هندسة المعدات الطبية\n- فحص وصيانة وتشخيص الأعطال الأساسية في أجهزة المختبرات، وأجهزة وحدات العناية المركزة، والأجهزة الطبية التشخيصية.\n- المساعدة في تنفيذ عمليات الفحص الدوري وإجراءات المعايرة تحت إشراف مهندسين متخصصين.';
+                
+                document.getElementById('cv-exp-date-2').innerText = 'المدة: شهر واحد';
+                document.getElementById('cv-exp-org-2').innerText = 'المركز الوطني لمختبرات الصحة العامة المركزية – صنعاء، اليمن';
+                document.getElementById('cv-exp-desc-2').innerText = 'متدرب في هندسة المعدات الطبية\n- المشاركة في أعمال الصيانة الوقائية والتصحيحية لأجهزة المختبرات والأجهزة التشخيصية.\n- تطبيق إجراءات استكشاف الأعطال وإصلاحها وتنفيذ أعمال الإصلاح الفني تحت الإشراف المباشر للمهندسين المختصين.';
+                
+                document.getElementById('cv-exp-date-3').innerText = 'المدة: شهر واحد';
+                document.getElementById('cv-exp-org-3').innerText = 'مستشفى فلسطين للأمومة والطفولة – صنعاء، اليمن';
+                document.getElementById('cv-exp-desc-3').innerText = 'متدرب في هندسة المعدات الطبية\n- فحص وتشخيص أعطال الأجهزة في المختبرات، ووحدات العناية المركزة، وأنظمة التصوير الطبي التشخيصي.\n- المساعدة في تركيب الأجهزة، واختبار أدائها التشغيلي، وتوثيق إجراءات الصيانة.';
+                
+                document.getElementById('cv-exp-date-4').innerText = 'المدة: شهر واحد';
+                document.getElementById('cv-exp-org-4').innerText = 'مستشفى الثورة العام – صنعاء، اليمن';
+                document.getElementById('cv-exp-desc-4').innerText = 'متطوع في هندسة المعدات الطبية\n- دعم الفرق الفنية في صيانة ومعايرة وإصلاح الأجهزة الطبية الحيوية في المستشفى.\n- توثيق أعمال الصيانة والمساعدة في تنفيذ المهام اليومية لقسم هندسة المعدات الطبية.';
+
+                document.getElementById('cv-skills-title').innerText = 'المهارات والقدرات';
+                document.getElementById('cv-skill-1').innerText = 'صيانة وإصلاح المعدات الطبية';
+                document.getElementById('cv-skill-2').innerText = 'تشخيص أنظمة المختبرات والأجهزة التشخيصية';
+                document.getElementById('cv-skill-3').innerText = 'معايرة أجهزة وحدات العناية المركزة (ICU)';
+                document.getElementById('cv-skill-4').innerText = 'الصيانة الوقائية والتصحيحية';
+                document.getElementById('cv-skill-5').innerText = 'فحص واختبار سلامة الأجهزة الطبية';
+                document.getElementById('cv-skill-6').innerText = 'تشخيص أعطال الأجهزة وتحليل الدوائر الإلكترونية';
+                document.getElementById('cv-skill-7').innerText = 'إعداد الوثائق والتقارير الفنية';
+                document.getElementById('cv-skill-8').innerText = 'إدارة الوقت وتنظيم الأولويات';
+                document.getElementById('cv-skill-9').innerText = 'إجادة استخدام Microsoft Office';
+
+                document.getElementById('cv-lang-title').innerText = 'اللغات';
+                document.getElementById('cv-lang-1').innerText = 'العربية';
+                document.getElementById('cv-lang-2').innerText = 'الإنجليزية';
+
+                document.getElementById('cv-contact-title').innerText = 'التواصل';
+
+                // العربية: الأسهم تشير لليسار
+                document.querySelectorAll('.drawer-item i').forEach(icon => {
+                    icon.classList.remove('fa-arrow-right');
+                    icon.classList.add('fa-arrow-left');
+                });
+            }
+        }
+
+        applyLanguage();
+
+        function copyToClipboard(text, message) {
+            navigator.clipboard.writeText(text).then(() => {
+                const notification = document.getElementById('copiedNotification');
+                notification.textContent = message;
+                notification.classList.add('show');
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
